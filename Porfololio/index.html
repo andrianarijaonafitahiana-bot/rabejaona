@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fitahiana — Monteur video & Designer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════ -->
+<nav id="mainNav" class="navbar navbar-expand-lg">
+  <div class="container-fluid px-0">
+    <a class="brand" href="#" onclick="showPage('home')">
+      <span class="brand-icon">:)</span>
+      <img src="img/logo.png" alt="" height="50px">
+    </a>
+
+    <button class="navbar-toggler border-0 shadow-none ms-auto me-2" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <div class="ms-auto d-flex align-items-center flex-wrap" style="gap:.5rem 1rem">
+        <div class="nav-links">
+          <a href="#" id="nav-design" onclick="showPage('design')">Design</a>
+          <a href="#" id="nav-photos" onclick="showPage('photos')">Photos</a>
+          <a href="#" id="nav-about"  onclick="showPage('about')">À propos</a>
+        </div>
+        <a href="mailto:andrianarijaonafitahiana@gmail.com" class="btn-mail ms-3">andrianarijaonafitahiana@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     PAGE: HOME
+═══════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <section class="hero-inner">
+    <p class="hero-tag">Je m'appelle Fitahiana ANDRIANARIJAONA</p>
+
+    <div class="hero-title-wrap" style="opacity:0;animation:fadeUp .6s .2s ease both">
+      <span class="hero-t1" style="animation:none;opacity:1">
+        Editeur Video
+        <span class="arrow-badge" onclick="showPage('design')">
+          
+        </span>
+      </span>
+      <span class="hero-t2" style="animation:none;opacity:1">&amp; Designer & Photographe</span>
+
+    </div>
+
+    <div class="hero-meta">
+      <p class="hero-location">basé à Fianarantsoa, Madagascar.</p>
+      <div class="client-list d-none d-md-flex">
+        <span>Audible</span>
+        <span>Digital Academi</span>
+        <span>Fihary Soft</span>
+        <span>Innov-T</span>
+      </div>
+    </div>
+
+    <div class="hero-ctas">
+      <a href="#" class="btn-primary-dark" onclick="showPage('design')">Vous avez besoin d’un monteur video</a>
+      <a href="#" class="btn-ghost-dark"   onclick="showPage('photos')">Vous avez besoin d’un photographe</a>
+    </div>
+
+    <!-- Silhouette (la photo est à l'intérieur via CSS) -->
+    <div class="hero-person" aria-hidden="true">
+      <div class="person-body"></div>
+    </div>
+  </section>
+
+  <!-- Ticker tape -->
+  <div class="ticker-wrap">
+    <div class="ticker-inner" id="ticker"></div>
+  </div>
+
+  <!-- Mini teaser: selected works -->
+  <section style="padding: 5rem 2.5rem; background: var(--light);">
+    <div class="row align-items-end mb-4">
+      <div class="col">
+        <p class="section-label reveal">Projets sélectionnés</p>
+        <h2 class="section-heading reveal">Derniers <em>projets</em></h2>
+      </div>
+      <div class="col-auto">
+        <a href="#" class="btn-ghost-dark reveal" onclick="showPage('design')">Voir tout →</a>
+      </div>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-8">
+        <div class="proj-card" style="height:380px;">
+          <div class="proj-placeholder" style="height:380px;background:linear-gradient(135deg,#1a1a2e,#16213e);">
+            <video autoplay muted loop playsinline width="100%" height="380">
+              <source src="video/video.mov" type="video/mp4">
+            </video>
+          </div>
+          <div class="proj-overlay">
+            <span class="proj-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+            
+            <h3>Video</h3><span>Fihary Soft</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="proj-card" style="height:185px;margin-bottom:10px">
+          <div class="proj-placeholder" style="height:185px;background:linear-gradient(135deg,#e63946,#c0392b);">
+            <img src="img/couvv.jpg" height="185px" width="100%"/>
+          </div>
+          
+          <div class="proj-overlay">
+            <span class="proj-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+            <h3>COUVERTURE</h3><span>FS — 2025</span>
+          </div>
+        </div>
+        <div class="proj-card" style="height:185px; ">
+          <div class="proj-placeholder" style="height:185px;background:linear-gradient(135deg,#f4c430,#e67e22);justify-content:center ;align-items:center;display:flex">
+            <img src="img/ville.jpg" height="185px" width="50%" />
+            <img src="img/fille.jpg" height="185px" width="50%" />
+          </div>
+          <div class="proj-overlay">
+            <span class="proj-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+            <h3> PAYSAGE</h3><span>Toliara — 2024</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section style="padding:5rem 2.5rem;background:var(--white);">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-7 reveal">
+        <p class="section-label">Témoignages</p>
+        <blockquote style="font-family:var(--font-serif);font-size:clamp(1.4rem,3vw,2.2rem);font-style:italic;color:var(--dark);line-height:1.4;margin:1.5rem 0;">
+          "Fitahiana a transformé notre Entreprise en quelque chose que nous n’aurions jamais imaginé — poétique, précis, et totalement vivant."
+        </blockquote>
+        <div style="display:flex;align-items:center;justify-content:center;gap:.8rem;margin-top:1.2rem;">
+          <div style="width:40px;height:40px;border-radius:50%;background:#ddd;"></div>
+          <div style="text-align:left;">
+            <div style="font-size:.85rem;font-weight:600;">Marius RANDRIANARISON</div>
+            <div style="font-size:.75rem;color:var(--muted);">CEO, innov-T Madagascar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#" onclick="showPage('home')">
+          <span class="brand-icon">:)</span>Fitahiana<span class="brand-dot-r">.</span>
+        </a>
+        <p>Web designer & photographe freelance. Je crée des expériences digitales avec intention et une signature visuelle forte.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="#" onclick="showPage('home')">Accueil</a></li>
+          <li><a href="#" onclick="showPage('design')">Design</a></li>
+          <li><a href="#" onclick="showPage('photos')">Photos</a></li>
+          <li><a href="#" onclick="showPage('about')">À propos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#">Identité de marque</a></li>
+          <li><a href="#">Web Design</a></li>
+          <li><a href="#">Photographie</a></li>
+          <li><a href="#">Montage video</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Restons en contact</h5>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="votre@email.com"/>
+          <button>Contacter →</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Fitahiana. Tous droits réservés.</p>
+      <div class="socials">
+        <a href="#" title="Instagram">In</a>
+        <a href="#" title="facebook">f</a>
+        <a href="#" title="LinkedIn">Li</a>
+        <a href="#" title="Twitter">X</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE: DESIGN
+═══════════════════════════════════════ -->
+<div id="page-design" class="page">
+
+  <div class="design-intro reveal">
+    <p class="section-label">Travaux / Design</p>
+    <h2 class="section-heading">Créer<br><em>des identités digitales</em></h2>
+    <p>J’aide les marques et les créateurs à construire une présence en ligne mémorable. De la stratégie à l’interface pixel-perfect — chaque projet commence par une histoire.</p>
+  </div>
+
+  <!-- Projects -->
+  <div class="projects-grid">
+    <div class="proj-card proj-a reveal">
+      <img src="img/ALDINE.png" style="width:100%; height:100%; object-fit:cover; display:block;">
+      <div class="proj-placeholder" style="height:440px;background:linear-gradient(135deg,#0e0e0e,#2c2c54);border-radius:10px"></div>
+      <div class="proj-overlay">
+        <span class="proj-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+        
+        <h3>ORION Computers</h3><span>Brand, Graphic design — 2025</span>
+      </div>
+    </div>
+    <div class="proj-card proj-b reveal">
+      <img src="img/vanille.png" style="width:100%; height:100%; object-fit:cover; display:block;">
+      <div class="proj-placeholder" style="height:440px;background:linear-gradient(135deg,#e63946,#ff6b6b);border-radius:10px"></div>
+      <div class="proj-overlay">
+        <span class="proj-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+        
+        <h3>VaBioMa</h3><span>web Design — 2025</span>
+      </div>
+    </div>
+    <div class="proj-card proj-c reveal">
+      <img src="img/Fetra.png" style="width:100%; height:100%; object-fit:cover; display:block;">
+      <div class="proj-placeholder" style="height:340px;background:linear-gradient(135deg,#f4c430,#e67e22);border-radius:10px"></div>
+      <div class="proj-overlay">
+        <span class="proj-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+       
+        <h3>Portfolio</h3><span>Fetraniaina — 2025</span>
+      </div>
+    </div>
+    <div class="proj-card proj-d reveal">
+      <img src="img/DA.jpg" style="width:100%; height:100%; object-fit:cover; display:block;">
+      <div class="proj-placeholder" style="height:340px;background:linear-gradient(135deg,#2ecc71,#1abc9c);border-radius:10px"></div>
+      <div class="proj-overlay">
+        <span class="proj-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+       
+        <h3>Digital academi</h3><span>pub — 2026</span>
+      </div>
+    </div>
+    <div class="proj-card proj-e reveal">
+      <img src="img/DELL (2).png" style="width:100%; height:100%; object-fit:cover; display:block;">
+      <div class="proj-placeholder" style="height:340px;background:linear-gradient(135deg,#8e44ad,#3498db);border-radius:10px"></div>
+      <div class="proj-overlay">
+        <span class="proj-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+       
+        <h3>PC vente</h3><span>graphic — 2023</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div class="skills-section reveal">
+    <p class="section-label" style="color:rgba(255,255,255,.35)">Expertise</p>
+    <h2 class="section-heading">Ce que je <em>fais</em></h2>
+    <div class="skills-grid">
+      <div class="skill-item">
+        <div class="skill-num">01</div>
+        <h4>Identité de marque</h4>
+        <p>Systèmes de logo, typographie, palette couleur, charte — tout pour rendre une marque cohérente et mémorable.</p>
+      </div>
+      <div class="skill-item">
+        <div class="skill-num">02</div>
+        <h4>Web Design</h4>
+        <p>Des wireframes aux maquettes Figma pixel-perfect. Des systèmes centrés utilisateur et conçus pour évoluer.</p>
+      </div>
+      <div class="skill-item">
+        <div class="skill-num">03</div>
+        <h4>UI / UX</h4>
+        <p>Parcours, prototypes, tests. Je conçois des interfaces que les gens aiment vraiment utiliser.</p>
+      </div>
+      <div class="skill-item">
+        <div class="skill-num">04</div>
+        <h4>Direction artistique</h4>
+        <p>Stratégie visuelle pour campagnes, réseaux sociaux, éditorial — là où le design rencontre le récit.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Process -->
+  <div class="process-section">
+    <p class="section-label reveal">Ma méthode</p>
+    <h2 class="section-heading reveal">Mon <em>processus</em></h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h4>Découverte</h4>
+        <p>Immersion dans votre marque, audience et objectifs. Le meilleur design vient d’une écoute attentive.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <h4>Stratégie</h4>
+        <p>Positionnement, moodboard, direction artistique. Je définis le langage visuel avant les pixels.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <h4>Design</h4>
+        <p>Création itérative. Points réguliers. Pas de boîte noire — vous faites partie du processus.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <h4>Livraison</h4>
+        <p>Fichiers prêts pour la production, guides, handoff. Propre, organisé, durable.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pricing -->
+  <div class="pricing-section">
+    <p class="section-label reveal">Tarifs</p>
+    <h2 class="section-heading reveal">Tarifs <em>simples</em></h2>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-amount"><sup>Ar</sup>60 000</div>
+        <div class="price-period">forfait — Starter</div>
+        <ul class="price-features">
+          <li>Logo</li>
+          <li>Système typographique</li>
+          <li>palette</li>
+        </ul>
+        <a href="mailto:andrianarijaonfitahian@gmail.com" class="btn-primary-dark">Démarrer</a>
+      </div>
+      <div class="price-card featured reveal">
+        <div class="price-badge">Le plus choisi</div>
+        <div class="price-amount"><sup>Ar</sup>500 000</div>
+        <div class="price-period">forfait — Studio</div>
+        <ul class="price-features white">
+          <li>Identité complète</li>
+          <li>Site multi-pages</li>
+          <li>Design system (Figma)</li>
+          <li>Kit pour réseaux sociaux</li>
+        </ul>
+        <a href="mailto:andrianarijaonafitahiana@gmail.com" class="btn-primary-dark">Démarrer</a>
+      </div>
+      <div class="price-card reveal">
+        <div class="price-amount"><sup>Ar</sup>300 000</div>
+        <div class="price-period">par mois — Retainer</div>
+        <ul class="price-features">
+          <li>Support design continu</li>
+          <li>Jusqu’à 20h / mois</li>
+          <li>Réponse prioritaire</li>
+          <li>Appel stratégie mensuel</li>
+        </ul>
+        <a href="mailto:andrianarijaonafitahiana@gmail.com" class="btn-primary-dark">Démarrer</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact band -->
+  <div class="contact-band">
+    <p style="font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;opacity:.6;">Un projet ?</p>
+    <h2>Travaillons<br>ensemble.</h2>
+    <p>Je prends un nombre limité de projets par trimestre. Si vous voulez collaborer, écrivez-moi tôt.</p>
+    <a href="mailto:fitahianararabejaona@gmail.com" class="btn-white">andrianarijaonafitahiana@gmail.com</a>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#" onclick="showPage('home')"><span class="brand-icon">:)</span>Fitahiana<span class="brand-dot-r">.</span></a>
+        <p>Web designer & photographe freelance. Je crée des expériences digitales avec intention et une signature visuelle forte.</p>
+      </div>
+      <div class="footer-col"><h5>Navigation</h5><ul><li><a href="#" onclick="showPage('home')">Accueil</a></li><li><a href="#" onclick="showPage('design')">Design</a></li><li><a href="#" onclick="showPage('photos')">Photos</a></li><li><a href="#" onclick="showPage('about')">À propos</a></li></ul></div>
+      <div class="footer-col"><h5>Services</h5><ul><li><a href="#">Identité de marque</a></li><li><a href="#">Web Design</a></li><li><a href="#">Photographie</a></li><li><a href="#">Direction artistique</a></li></ul></div>
+      <div class="footer-col"><h5>Restons en contact</h5><div class="footer-newsletter"><input type="email" placeholder="votre@email.com"/><button>Contacter →</button></div></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Fitahiana. Tous droits réservés.</p>
+      <div class="socials"><a href="#">In</a><a href="#">Be</a><a href="#">Li</a><a href="#">X</a></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE: PHOTOS
+═══════════════════════════════════════ -->
+<div id="page-photos" class="page">
+
+  <div class="photos-hero">
+    <p class="section-label" style="color:rgba(255,255,255,.35)">Photographie</p>
+    <h2 class="section-heading">Lumière &amp; <em>Ombre</em></h2>
+    <p>Une sélection de portraits, éditoriaux et contenus de marque — des moments capturés avec intention.</p>
+  </div>
+
+  <div class="filter-tabs">
+    <button class="tab-btn active" onclick="filterPhoto(this,'all')">Tout</button>
+    <button class="tab-btn" onclick="filterPhoto(this,'portrait')">Art</button>
+    <button class="tab-btn" onclick="filterPhoto(this,'editorial')">Éditorial</button>
+    <button class="tab-btn" onclick="filterPhoto(this,'street')">Rue</button>
+    <button class="tab-btn" onclick="filterPhoto(this,'brand')">Marque</button>
+  </div>
+
+  <!-- Photo masonry grid -->
+  <div class="photo-grid" id="photoGrid">
+    <!-- Generated via JS -->
+  </div>
+
+  <!-- Editorial strip -->
+  <div class="editorial-strip">
+    <div>
+      <p class="section-label">Série à la une</p>
+      <h2>Toliara <em>Afternoon</em></h2>
+      <p>
+        Un projet personnel explorant la tension entre la lumière et l'ombre dans la ville après la tombée de la nuit. Tourné sur trois mois avec un seul objectif 50 mm à focale fixe sur pellicule argentique.
+      </p>
+      <br>
+      <a href="#" class="btn-primary-dark" style="margin-top:.5rem">Voir la série →</a>
+    </div>
+    <div class="editorial-box">
+      <img src="img/1.png" style="width:100%; height:100%; object-fit:cover; display:block;">
+    </div>
+  </div>
+
+  <!-- Photo services -->
+  <section style="background:var(--dark);padding:5rem 2.5rem;">
+    <p class="section-label" style="color:rgba(255,255,255,.35)">Services photo</p>
+    <h2 class="section-heading" style="color:var(--white);margin-bottom:3rem">Ce que je <em>photographie</em></h2>
+    <div class="row g-4">
+      <div class="col-md-3 col-6">
+        <div style="border-top:1px solid rgba(255,255,255,.12);padding-top:1.2rem">
+          <div style="font-size:2rem;margin-bottom:.5rem">🎭</div>
+          <h4 style="font-family:var(--font-display);font-size:1.2rem;color:var(--white);letter-spacing:.04em;margin-bottom:.4rem">Portrait</h4>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.4);line-height:1.6">Portraits personnels, artistes et musiciens — pour capter la personnalité.</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div style="border-top:1px solid rgba(255,255,255,.12);padding-top:1.2rem">
+          <div style="font-size:2rem;margin-bottom:.5rem">🏢</div>
+          <h4 style="font-family:var(--font-display);font-size:1.2rem;color:var(--white);letter-spacing:.04em;margin-bottom:.4rem">Marque & Produit</h4>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.4);line-height:1.6">Contenus visuels — campagnes, lookbooks, photos produit.</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div style="border-top:1px solid rgba(255,255,255,.12);padding-top:1.2rem">
+          <div style="font-size:2rem;margin-bottom:.5rem">📰</div>
+          <h4 style="font-family:var(--font-display);font-size:1.2rem;color:var(--white);letter-spacing:.04em;margin-bottom:.4rem">Éditorial</h4>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.4);line-height:1.6">Shooting “magazine” pour presse, médias et publications digitales.</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div style="border-top:1px solid rgba(255,255,255,.12);padding-top:1.2rem">
+          <div style="font-size:2rem;margin-bottom:.5rem">🌆</div>
+          <h4 style="font-family:var(--font-display);font-size:1.2rem;color:var(--white);letter-spacing:.04em;margin-bottom:.4rem">Rue</h4>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.4);line-height:1.6">Photographie urbaine spontanée — brute, vivante, sans pose.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact band -->
+  <div class="contact-band">
+    <p style="font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;opacity:.6;">Réserver une séance</p>
+    <h2>Prêt à<br>shoot ?</h2>
+    <p>Créons des images qui racontent votre histoire. <br>Écrivez-moi avec les détails du projet.</p>
+    <a href="mailto:andrianarijaonafitahiana@gmail.com" class="btn-white">andrianarijaonafitahiana@gmail.com</a>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand"><a class="brand" href="#" onclick="showPage('home')"><span class="brand-icon">:)</span>Fitahiana<span class="brand-dot-r">.</span></a><p>Web designer & photographe freelance.</p></div>
+      <div class="footer-col"><h5>Navigation</h5><ul><li><a href="#" onclick="showPage('home')">Accueil</a></li><li><a href="#" onclick="showPage('design')">Design</a></li><li><a href="#" onclick="showPage('photos')">Photos</a></li><li><a href="#" onclick="showPage('about')">À propos</a></li></ul></div>
+      <div class="footer-col"><h5>Services</h5><ul><li><a href="#">Portraits</a></li><li><a href="#">Photos de marque</a></li><li><a href="#">Éditorial</a></li><li><a href="#">Rue</a></li></ul></div>
+      <div class="footer-col"><h5>Restons en contact</h5><div class="footer-newsletter"><input type="email" placeholder="andrianarijaonafitahiana@email.com"/><button>Contacter →</button></div></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Fitahiana. Tous droits réservés.</p><div class="socials"><a href="#">In</a><a href="#">f</a><a href="#">In</a><a href="#">X</a></div></div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE: ABOUT
+═══════════════════════════════════════ -->
+<div id="page-about" class="page">
+
+  <div class="about-header">
+    <p class="section-label reveal">À propos</p>
+    <h2 class="section-heading reveal">La <em>personne</em><br>derrière l’objectif.</h2>
+  </div>
+
+  <div class="about-split">
+    <div>
+      <div class="about-portrait">
+        <img src="img/pdp.png" style="width:100%; height:100%; object-fit:cover; display:block;">
+        <div class="portrait-year">2025</div>
+        <div class="portrait-tag">📍 Fianarantsoa, Madagascar</div>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <h2>Bonjour,<br>je suis <em>Fitahiana</em></h2>
+      <p>Je suis un monteur video, designer et photographe freelance basé à Fianarantsoa, Madagascar. Avec plusieurs années d’expérience auprès de marques, startups et créatifs, je conçois des identités visuelles honnêtes, marquantes et durables.</p>
+      <p>Mon travail se situe à la croisée du design digital et du storytelling visuel. Que je construise un système de marque ou que je réalise une séance photo, la question reste la même : <em>quelle émotion voulons-nous transmettre ?</em></p>
+      <p>Je travaille avec un nombre limité de clients à la fois, pour garantir une vraie attention et un investissement créatif total. Les projets qui m’inspirent le plus sont ceux qui ont une histoire à raconter.</p>
+      <div class="about-stats">
+        <div class="stat-box">
+          <div class="stat-num">6<sup>+</sup></div>
+          <div class="stat-label">Années d’expérience</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">80<sup>+</sup></div>
+          <div class="stat-label">Projets livrés</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Pays</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Values -->
+  <div class="values-section">
+    <p class="section-label" style="color:rgba(255,255,255,.3)">Ce qui me motive</p>
+    <h2 class="section-heading">Valeurs <em>clés</em></h2>
+    <div class="value-row reveal">
+      <div class="value-num">01</div>
+      <div class="value-name">HONNÊTETÉ</div>
+      <div class="value-desc">Je dis ce que je pense, pas seulement ce qu’on veut entendre. Le bon travail naît de la confiance et de conversations franches.</div>
+    </div>
+    <div class="value-row reveal">
+      <div class="value-num">02</div>
+      <div class="value-name">INTENTION</div>
+      <div class="value-desc">Chaque choix créatif est délibéré. Je n’ajoute rien “pour décorer” — tout a une raison d’être.</div>
+    </div>
+    <div class="value-row reveal">
+      <div class="value-num">03</div>
+      <div class="value-name">EXIGENCE</div>
+      <div class="value-desc">Les détails comptent. J’aime la typographie, les espaces, la lumière et le rythme. L’exigence fait la différence.</div>
+    </div>
+    <div class="value-row reveal">
+      <div class="value-num">04</div>
+      <div class="value-name">CURIOSITÉ</div>
+      <div class="value-desc">J’apprends et j’expérimente en continu, j’explore de nouveaux outils, esthétiques et références pour garder le travail vivant.</div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="timeline-section">
+    <p class="section-label reveal">Parcours</p>
+    <h2 class="section-heading reveal">Expérience &amp; <em>formation</em></h2>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-year">2025</div>
+        <div class="tl-body">
+          <div class="tl-tag">Freelance</div>
+          <h4>Independent Design</h4>
+          <p>Collaboration avec des clients internationaux sur l'identité de marque, la conception web et la production de contenu visuel.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-year">2023–26</div>
+        <div class="tl-body">
+          <div class="tl-tag">Agence</div>
+          <h4>Vidéaste — Designer graphique, Fihary Soft</h4>
+          <p>Gestion d'une équipe de communication et responsable des visuel de l'entreprise</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-year">2022–23</div>
+        <div class="tl-body">
+          <div class="tl-tag">In-house</div>
+          <h4>UI/UX Designer, Innov-T Consulting</h4>
+          <p>Conception des interfaces produit et des supports marketing pour le marché français.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-year">2022–26</div>
+        <div class="tl-body">
+          <div class="tl-tag">Education</div>
+          <h4>Information Communication et Multimedia — EMIT, Fianarantsoa-Madagaascar</h4>
+          <p>Diplômée en Licence. Spécialisée en Videographie, identités visuelles et design éditorial.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Outils -->
+  <section style="background:var(--white);padding:5rem 2.5rem;">
+    <p class="section-label reveal">Outils</p>
+    <h2 class="section-heading reveal">Logiciels &amp; <em>outils</em></h2>
+    <div class="row g-3 mt-3">
+      <div class="col-auto" style="--i:0">
+        <div class="reveal" style="background:var(--light);border-radius:8px;padding:.6rem 1.4rem;font-size:.85rem;font-weight:600;color:var(--dark)">Figma</div>
+      </div>
+      <div class="col-auto"><div class="reveal" style="background:var(--light);border-radius:8px;padding:.6rem 1.4rem;font-size:.85rem;font-weight:600;color:var(--dark)">Davinci Resolve</div></div>
+      <div class="col-auto"><div class="reveal" style="background:var(--light);border-radius:8px;padding:.6rem 1.4rem;font-size:.85rem;font-weight:600;color:var(--dark)">Photoshop</div></div>
+      <div class="col-auto"><div class="reveal" style="background:var(--light);border-radius:8px;padding:.6rem 1.4rem;font-size:.85rem;font-weight:600;color:var(--dark)">Capture One</div></div>
+      <div class="col-auto"><div class="reveal" style="background:var(--light);border-radius:8px;padding:.6rem 1.4rem;font-size:.85rem;font-weight:600;color:var(--dark)">Canva</div></div>
+      <div class="col-auto"><div class="reveal" style="background:var(--light);border-radius:8px;padding:.6rem 1.4rem;font-size:.85rem;font-weight:600;color:var(--dark)">Capcut pro</div></div>
+      <div class="col-auto"><div class="reveal" style="background:var(--light);border-radius:8px;padding:.6rem 1.4rem;font-size:.85rem;font-weight:600;color:var(--dark)">HTML / CSS</div></div>
+      <div class="col-auto"><div class="reveal" style="background:var(--dark);border-radius:8px;padding:.6rem 1.4rem;font-size:.85rem;font-weight:600;color:var(--white)">5D III Canon</div></div>
+      <div class="col-auto"><div class="reveal" style="background:var(--dark);border-radius:8px;padding:.6rem 1.4rem;font-size:.85rem;font-weight:600;color:var(--white)">Sony A7 IV (film)</div></div>
+    </div>
+  </section>
+
+  <!-- Contact band -->
+  <div class="contact-band">
+    <p style="font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;opacity:.6;">Travaillons ensemble</p>
+    <h2>Disons<br>bonjour.</h2>
+    <p>Une question rapide ou une collaboration complète — ma boîte mail est ouverte.</p>
+    <a href="mailto:andrianarijaonafitahiana@gmail.com" class="btn-white">andrianarijaonafitahiana@gmail.com</a>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand"><a class="brand" href="#" onclick="showPage('home')"><span class="brand-icon">:)</span>Fitahiana<span class="brand-dot-r">.</span></a><p>Web designer & photographe freelance.</p></div>
+      <div class="footer-col"><h5>Navigation</h5><ul><li><a href="#" onclick="showPage('home')">Accueil</a></li><li><a href="#" onclick="showPage('design')">Design</a></li><li><a href="#" onclick="showPage('photos')">Photos</a></li><li><a href="#" onclick="showPage('about')">À propos</a></li></ul></div>
+      <div class="footer-col"><h5>Réseaux</h5><ul><li><a href="#">Instagram</a></li><li><a href="#">Behance</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">Twitter / X</a></li></ul></div>
+      <div class="footer-col"><h5>Restons en contact</h5><div class="footer-newsletter"><input type="email" placeholder="votre@email.com"/><button>Contacter →</button></div></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Fitahiana. Tous droits réservés.</p><div class="socials"><a href="#">In</a><a href="#">f</a><a href="#"></a><a href="#">X</a></div></div>
+  </footer>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* ═══════════════════════════════════════
+   CURSOR
+═══════════════════════════════════════ */
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+(function animate(){
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  cur.style.left = mx+'px'; cur.style.top = my+'px';
+  ring.style.left = rx+'px'; ring.style.top = ry+'px';
+  requestAnimationFrame(animate);
+})();
+document.querySelectorAll('a,button,.proj-card,.photo-item,.arrow-badge').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cur.style.width='20px'; cur.style.height='20px';
+    ring.style.width='54px'; ring.style.height='54px';
+    ring.style.opacity='.5';
+  });
+  el.addEventListener('mouseleave', () => {
+    cur.style.width='12px'; cur.style.height='12px';
+    ring.style.width='36px'; ring.style.height='36px';
+    ring.style.opacity='1';
+  });
+});
+
+/* ═══════════════════════════════════════
+   PAGE NAVIGATION
+═══════════════════════════════════════ */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+  // Update nav active state
+  ['design','photos','about'].forEach(n => {
+    const el = document.getElementById('nav-'+n);
+    if(el) el.classList.toggle('active', n===id);
+  });
+  // Re-run reveal for new page
+  setTimeout(initReveal, 100);
+}
+
+/* ═══════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════ */
+function initReveal() {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('#page-'+currentPage()+' .reveal').forEach(el => {
+    el.classList.remove('visible');
+    io.observe(el);
+  });
+}
+function currentPage(){
+  const p = document.querySelector('.page.active');
+  return p ? p.id.replace('page-','') : 'home';
+}
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 30);
+});
+document.addEventListener('DOMContentLoaded', initReveal);
+
+/* ═══════════════════════════════════════
+   TICKER TAPE
+═══════════════════════════════════════ */
+const words = ['Web design','Identité de marque','Photographie','Direction artistique','UI/UX','Éditorial','Basé à Madagascar','Disponible'];
+const ticker = document.getElementById('ticker');
+if(ticker){
+  const inner = words.map((w,i) =>
+    `<span>${w}</span><span class="dot">✦</span>`
+  ).join('');
+  ticker.innerHTML = inner + inner; // duplicate for seamless loop
+}
+
+/* ═══════════════════════════════════════
+   PHOTO GRID
+═══════════════════════════════════════ */
+const photoData = [
+  {h:280, cat:'portrait', title:'Studio Session', loc:'Paris, 2024', color:'linear-gradient(135deg,#2c2c54,#40407a)',photo:'1.png'},
+  {h:360, cat:'editorial', title:'Maison Lautre Campaign', loc:'Paris, 2024', color:'linear-gradient(135deg,#e63946,#ff6b6b)',photo:'2.png'},
+  {h:240, cat:'street', title:'Marais, 6AM', loc:'Paris, 2023', color:'linear-gradient(135deg,#1e3799,#0a3d62)',photo:'3.png'},
+  {h:400, cat:'portrait', title:'Artist Portrait – Jules', loc:'Lyon, 2024', color:'linear-gradient(135deg,#b8e994,#78e08f)',photo:'4.png'},
+  {h:260, cat:'brand', title:'Product Shoot – Atelier Nord', loc:'Paris, 2023', color:'linear-gradient(135deg,#f4c430,#e67e22)',photo:'5.JPG'},
+  {h:320, cat:'street', title:'Montmartre Dusk', loc:'Paris, 2024', color:'linear-gradient(135deg,#6c5ce7,#a29bfe)',photo:'6.JPG'},
+  {h:280, cat:'editorial', title:'Vogue FR Feature', loc:'Paris, 2023', color:'linear-gradient(135deg,#0e0e0e,#2d3436)',photo:'7.JPG'},
+  {h:350, cat:'brand', title:"Ballantine's Campaign", loc:'London, 2024', color:'linear-gradient(135deg,#00b894,#00cec9)',photo:'8.JPG'},
+  {h:300, cat:'portrait', title:'Musician Series – Claire', loc:'Marseille, 2024', color:'linear-gradient(135deg,#fd79a8,#e84393)',photo:'22.jpg'},
+];
+
+function buildPhotoGrid(filter='all'){
+  const grid = document.getElementById('photoGrid');
+  if(!grid) return;
+  const items = filter==='all' ? photoData : photoData.filter(p=>p.cat===filter);
+  grid.innerHTML = items.map(p => `
+    <div class="photo-item" data-cat="${p.cat}">
+      <div class="photo-placeholder" style="height:${p.h}px;background:${p.color};border-radius:8px;">
+       ${p.photo
+          ? `<img src="img/${p.photo}" style="width:100%; height:100%; object-fit:cover; display:block;">`
+          : ''
+        }
+      </div>
+      <div class="photo-cap">
+        <h4>${p.title}</h4>
+        <span>${p.loc}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterPhoto(btn, cat){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  buildPhotoGrid(cat);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Swap the CSS silhouette with a real hero image when available
+  (() => {
+    const img = new Image();
+    img.onload = () => document.body.classList.add('has-real-hero');
+    img.src = 'img/pdp.png';
+  })();
+
+  buildPhotoGrid();
+  initReveal();
+});
+</script>
+</body>
+</html>
